@@ -1,6 +1,10 @@
+//useEffect - controlar o ciclo de vida (o que tem que acontecer quando eu abrir a página? / o que tem que acontecer quando a página nascer? )
+//useState - controlar o estado(onde está todas as variavéis) (o que acontecde se os valores mudarem? -> controla o que mudou, variavel mudou, site recarrega ) 
+
 import { useEffect, useState } from "react";
 import "./Home.css";
 import { FilmeCard } from "../components/FilmeCard"; //.. -> Subi uma pasta
+import { api } from "../services/api"
 
 //tratar a informação recebida
 const GENERO_LABELS = {
@@ -21,23 +25,46 @@ const GENERO_LABELS = {
   ANIME: "Anime",
 };
 
-
 export const Home = () => {
+  //3 variavéis no estado
+  // const [nome, função para alterar] = useState (valor inicial)
+  const [filmes, setFilmes] = useState([]);
+
+  const carregarFilmes = async () => {
+    setLoading(true);
+    setErro('');
+    // Try (Tentar) / Catch (Pegar)
+    try {
+      const data = await api.filmes.listar();
+      setFilmes(data)
+    }
+    catch (erro) {
+      setErro('Erro ao carregar catálogo de filmes.')
+    }
+    // Executa no caso Try e no caso Catch
+    finally {
+      setLoading(false)
+    }
+  };
+
+  // Ao carregar a pagina carregue os filmes
+  // Função (Diz o que fazer)
+  // Array de Dependencias
+  useEffect(
+    () => { carregarFilmes() },
+    []
+  );
+
+  // loading, erro
+  const [loading, setLoading] = useState(true);
+  const [erro, setErro] = useState('');
+
+
 
   const [search, setSearch] = useState ("");
   const [selectedGenre, setSelectedGenre] = useState ("");
   const [activeIndex, setActiveIndex] = useState (0);
 
-  const [filmes, setFilmes] = useState ([]);
-
-  useEffect (() => {
-    fetch ("/api/filmes") //fazem a requisição
-    .then((resposta) => resposta.json())
-    .then((dados) => setFilmes(dados)); 
-
-  }, [])
-
-  //[]-> para fazer apenas uma vez a requisição 
 
   const featuredMovies = filmes.slice(0, 5); //slice corta o array nos primeiros 5
   const featuredMovie = featuredMovies [activeIndex] //variavel guarda o card mais atual

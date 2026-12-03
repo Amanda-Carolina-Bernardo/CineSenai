@@ -12,7 +12,6 @@
 // export default App; //main recebe essa informação
 
 import { Navbar } from "./components/Navbar";
-import { Teste } from "./components/Teste";
 import { Home } from "./pages/Home";
 
 function App(){
