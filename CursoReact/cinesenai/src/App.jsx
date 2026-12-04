@@ -1,27 +1,24 @@
-// import { Rodape } from "./components/Rodape"
-
-// function App () {
-//   return (
-//     <>
-//     <h1>CineSenai</h1>
-//     <Rodape />
-//     </>
-//   );
-// }
-
-// export default App; //main recebe essa informação
-
+import {BrowserRouter, Route, Routes} from "react-router-dom"
 import { Navbar } from "./components/Navbar";
+import { Rodape } from "./components/Rodape";
 import { Home } from "./pages/Home";
+import DetalheFilme from "./pages/DetalheFilme";
+import { Login } from "./pages/Login";
 
 function App(){
   return (
-    <>
+    <BrowserRouter>
     <Navbar/>
-    <Home/>
-    
-    
-    </>
+
+    <Routes>
+        <Route path="/" element={<Home/>}/> 
+        <Route path="/filmes/:id" element= {<DetalheFilme/>}/> 
+        <Route path="*" element= {<Home/>}/>
+        <Route path="/login" element={<Login/>} />
+    </Routes>
+
+    <Rodape/>
+    </BrowserRouter>
   );
 
 }

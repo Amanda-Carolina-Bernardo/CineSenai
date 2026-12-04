@@ -38,8 +38,9 @@ export const Home = () => {
       const data = await api.filmes.listar();
       setFilmes(data)
     }
-    catch (erro) {
-      setErro('Erro ao carregar catálogo de filmes.')
+    catch (err){
+      setErro('Erro ao carregar catálogo de filmes.');
+      console.log (err);
     }
     // Executa no caso Try e no caso Catch
     finally {
@@ -177,7 +178,17 @@ export const Home = () => {
       
       <p> {filmes.length} {filmes.length === 1 ? "filme": "filmes"} em cartaz.</p>
 
-      {filteredFilmes.length > 0 ? (
+      { loading ? (
+        //tratamento para enquanto estiver carregando
+        <div className="home-loading">Carregando filmes...</div>
+      ) : erro ? (
+        <div className="glass home-empty">
+          <h3 className="home-empty-title">Ops!</h3>
+          <p className="home-empty-text">{erro}</p>
+          <button className="btn btn-primary" onClick={carregarFilmes}>Tentar de novo</button>
+        </div>
+      ) :
+      filteredFilmes.length > 0 ? (
 
         <div className="movie-grid">
           {filteredFilmes.map((filme) => (
