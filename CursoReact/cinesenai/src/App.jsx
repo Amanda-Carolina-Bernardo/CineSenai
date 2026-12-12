@@ -25,8 +25,7 @@ function App(){
           <Route path="*" element={<Home />} />
           <Route path="/login" element={<Login />} />
           <Route path="/sessoes" element={<Sessoes />} />
-          <Route path="/minhas-reservas" element={
-            <ProtectedRoute><h1 className="container">Em breve</h1></ProtectedRoute>} />
+         <Route path="/minhas-reservas" element={<ProtectedRoute><MinhasReservas /></ProtectedRoute>} />
           <Route path="/admin" element={
             <ProtectedRoute somenteAdmin><h1 className="container">Em breve</h1></ProtectedRoute>} />
           <Route path="/reservas/nova/:sessaoId" element={

@@ -22,20 +22,19 @@ export const MinhasReservas = () => {
     carregarReservas();
   }, []);
 
-   const cancelar = async (id) => {
+  const cancelar = async (id) => {
     if (!window.confirm('Deseja cancelar esta reserva?')) return;
-
     try {
       await api.reservas.cancelar(id);
       carregarReservas();
     } catch (err) {
-      alert(err.message);
+       alert(err.message);
     }
-  };
+  }
 
   if (loading) return <p className="container">Carregando reservas...</p>;
 
-  return (
+    return (
     <div className="container">
       <div className="page-header">
         <div>
@@ -76,7 +75,7 @@ export const MinhasReservas = () => {
               <span className={reserva.status === 'ATIVA' ? 'badge badge-success' : 'badge badge-warning'}>
                 {reserva.status === 'ATIVA' ? 'Ativa' : 'Cancelada'}
               </span>
-              {reserva.status === 'ATIVA' && (
+                            {reserva.status === 'ATIVA' && (
                 <button onClick={() => cancelar(reserva.id)} className="btn btn-danger reserva-cancel-btn">
                   Cancelar
                 </button>

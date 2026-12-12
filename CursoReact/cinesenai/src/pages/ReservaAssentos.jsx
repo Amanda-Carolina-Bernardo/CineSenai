@@ -9,26 +9,21 @@ export const ReservaAssentos = () => {
   const { sessaoId } = useParams();
   const navigate = useNavigate();
 
-  //criando uma variavel no react
   const [sessao, setSessao] = useState(null);
   const [assentos, setAssentos] = useState([]);
 
-  //funcao assincrono(realiza acoes q pode demorar e quero que o site espere a api buscar as informacoes, antes de continuar), 
-  // que carrega as sessoes e os assentos
   const carregar = async () => {
     try {
-      setSessao(await api.sessoes.buscarPorId(sessaoId));// aqui (await) vou no backend e pedindo a sessáo
+      setSessao(await api.sessoes.buscarPorId(sessaoId));
       setAssentos(await api.sessoes.listarAssentos(sessaoId));
     } catch (err) {
       console.error(err);
     }
   };
 
-  useEffect(() => { // a funcao que vai executar algo depois que meu site abri.. ou seja, colocar na tela o que o passo 
-  // anterior me trouxer pela api..
+  useEffect(() => {
     carregar();
-  }, [sessaoId]); // coloco a sessaoId para que depois que carregar a primeira sesao e quiser mudar, 
-  // ela nao continuara na primeira sessao anterior..
+  }, [sessaoId]);
 
   const [selecionados, setSelecionados] = useState([]);
 
